@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Smart To-Do List</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <main class="todo-card">
+
+            <!-- ================= HEADER ================= -->
+
+            <header class="header">
+
+                <div class="header-text">
+
+                    <h1>TaskFlow</h1>
+
+                    <p>Your Personal Productivity Companion</p>
+
+                </div>
+
+                <button id="themeBtn" class="theme-btn">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+            </header>
+
+            <!-- ================= DATE & TIME ================= -->
+
+            <section class="date-section">
+
+                <div class="date-box">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <span id="currentDate">Loading Date...</span>
+
+                </div>
+
+                <div class="time-box">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <span id="currentTime">Loading Time...</span>
+
+                </div>
+
+            </section>
+
+            <!-- ================= STATS ================= -->
+
+            <section class="stats">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    <h2 id="totalTasks">0</h2>
+
+                    <p>Total</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <h2 id="completedTasks">0</h2>
+
+                    <p>Completed</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-hourglass-half"></i>
+
+                    <h2 id="pendingTasks">0</h2>
+
+                    <p>Pending</p>
+
+                </div>
+
+            </section>
+
+            <!-- ================= SEARCH ================= -->
+
+            <section class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your tasks...">
+
+            </section>
+
+            <!-- ================= ADD TASK ================= -->
+
+            <form id="taskForm" class="task-form">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What do you need to do?"
+                    autocomplete="off"
+                    required>
+
+                <select id="priority">
+
+                    <option value="Low">🟢 Low</option>
+
+                    <option value="Medium">🟡 Medium</option>
+
+                    <option value="High">🔴 High</option>
+
+                </select>
+
+                <button type="submit" id="addTaskBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Task
+
+                </button>
+
+            </form>
+
+            <!-- ================= TASKS ================= -->
+
+            <ul id="taskList" class="task-list">
+
+            </ul>
+
+            <!-- ================= EMPTY STATE ================= -->
+
+            <section id="emptyState" class="empty-state">
+
+                <i class="fa-solid fa-clipboard-list"></i>
+
+                <h2>No Tasks Yet</h2>
+
+                <p>Create your first task and start being productive.</p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
