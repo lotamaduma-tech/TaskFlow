@@ -220,7 +220,7 @@ function createTask(task) {
 
         <div class="actions">
 
-            <i class="fa-solid fa-pen edit-btn"></i>
+            <i class="fa-solid fa-pen edit-btn" ></i>
 
             <i class="fa-solid fa-trash delete-btn"></i>
 

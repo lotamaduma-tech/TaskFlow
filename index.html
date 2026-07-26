@@ -19,8 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 
@@ -54,19 +53,17 @@
 
             <section class="date-section">
 
-                <div class="date-box">
+                <div class="date-card">
 
                     <i class="fa-solid fa-calendar-days"></i>
-
-                    <span id="currentDate">Loading Date...</span>
-
+                    <span id="currentDate" class="datetime">Loading Date...</span>
                 </div>
 
-                <div class="time-box">
+                <div class="time-card">
 
                     <i class="fa-solid fa-clock"></i>
 
-                    <span id="currentTime">Loading Time...</span>
+                    <span id="currentTime" class="currenttime">Loading Time...</span>
 
                 </div>
 
@@ -142,11 +139,16 @@
 
                 </select>
 
-                <button type="submit" id="addTaskBtn">
-
-                    <i class="fa-solid fa-plus"></i>
-
-                    Add Task
+                <div class="actions">
+                    
+                    <button class="edit-btn">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button class="delete-btn">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                
+                </div>
 
                 </button>
 
@@ -171,6 +173,14 @@
             </section>
 
         </main>
+
+        <footer class="footer">
+            <p>
+                © 2026 TaskFlow • Built with
+                <i class="fa-solid fa-heart"></i>
+                by Chimelotam Aduma
+            </p>
+        </footer>
 
     </div>
 

@@ -373,23 +373,17 @@ i{
    DATE & TIME
 =========================== */
 
-.datetime{
-
+.date-section{
     display:grid;
-
     grid-template-columns:1fr 1fr;
-
     gap:20px;
-
+    background-color: inherit;
+    color: inherit;
     margin-bottom:30px;
-
+    text-align: center;
 }
 
-.date-card,
-
-.time-card{
-
-    background:rgba(255,255,255,.18);
+.date-card,.time-card{
 
     backdrop-filter:blur(15px);
 
@@ -400,12 +394,14 @@ i{
     display:flex;
 
     align-items:center;
+    
+    margin-top: 1px;
 
-    gap:14px;
+    gap: 4px;px;
 
-    color:white;
+    color: black;
 
-    font-weight:600;
+    font-weight: 400;
 
     border:1px solid rgba(255,255,255,.15);
 
@@ -416,6 +412,7 @@ i{
 .time-card i{
 
     font-size:1.2rem;
+    color: var(--primary);
 
 }
 
@@ -652,7 +649,7 @@ i{
 
 #taskInput::placeholder{
 
-    color:#94A3B8;
+    color:#1e252e;
 
 }
 
@@ -825,13 +822,14 @@ i{
 
 .task .left{
 
-    display:flex;
 
-    align-items:flex-start;
+    flex:1;
+
+    display:flex;
 
     gap:18px;
 
-    flex:1;
+    align-items:flex-start;
 
 }
 
@@ -970,12 +968,9 @@ i{
 /* ===========================
    ACTION BUTTONS
 =========================== */
-
 .actions{
 
     display:flex;
-
-    align-items:center;
 
     gap:12px;
 
@@ -983,19 +978,15 @@ i{
 
 
 
-/* EDIT */
+.actions button{
 
-.edit-btn{
+    width:46px;
 
-    width:42px;
+    height:46px;
 
-    height:42px;
+    border:none;
 
     border-radius:12px;
-
-    background:#EEF2FF;
-
-    color:var(--primary);
 
     display:flex;
 
@@ -1009,41 +1000,39 @@ i{
 
 }
 
-.edit-btn:hover{
 
-    background:var(--primary);
 
-    color:white;
+.edit-btn{
+
+    background:#EEF2FF;
+
+    color:#6366F1;
 
 }
 
 
 
-/* DELETE */
+.edit-btn:hover{
+
+    background:#6366F1;
+
+    color:white;
+
+    transform:translateY(-3px);
+
+}
+
+
 
 .delete-btn{
-
-    width:42px;
-
-    height:42px;
-
-    border-radius:12px;
 
     background:#FEE2E2;
 
     color:#EF4444;
 
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    cursor:pointer;
-
-    transition:.3s;
-
 }
+
+
 
 .delete-btn:hover{
 
@@ -1051,9 +1040,9 @@ i{
 
     color:white;
 
+    transform:translateY(-3px);
+
 }
-
-
 
 /* ===========================
    EMPTY STATE
@@ -1418,6 +1407,66 @@ button:active{
         justify-content:flex-end;
 
     }
+
+}
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+.footer{
+
+    margin-top:30px;
+
+    text-align:center;
+
+    color:rgba(255,255,255,.9);
+
+    font-size:.95rem;
+
+}
+
+.footer p{
+
+    color:inherit;
+
+}
+
+.footer i{
+
+    color:#EF4444;
+
+    margin:0 4px;
+
+    animation:pulse 1.8s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.25);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+body.dark-mode .footer{
+
+    color:#CBD5E1;
 
 }
 
