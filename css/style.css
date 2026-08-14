@@ -172,7 +172,7 @@ small {
 
 .logo p {
   margin-top: 10px;
-  color: ;
+  color: var(--primary-light);
   font-size: 1rem;
 }
 
