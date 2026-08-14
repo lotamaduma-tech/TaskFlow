@@ -318,6 +318,7 @@ small {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  text-decoration: solid;
   margin-bottom: 16px;
 }
 
@@ -344,8 +345,8 @@ small {
   padding: 0 14px;
   border: none;
   border-radius: 12px;
-  background: #fff;
-  color: var(--text);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: linear-gradient(135deg, var(--primary), var(--primary-dark));
   font-family: inherit;
   font-size: 0.9rem;
   cursor: pointer;
@@ -393,7 +394,7 @@ small {
   border-radius: 16px;
   background: #fff;
   padding: 0 20px;
-  color: var(--card);
+  color: var(--text);
   font-size: 1rem;
   box-shadow: var(--shadow);
 }
@@ -709,7 +710,7 @@ body.dark-mode #category {
 }
 
 body.dark-mode #categoryFilter {
-  background: var(--text);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: var(--background);
 }
 
