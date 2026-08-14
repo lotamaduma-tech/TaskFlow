@@ -1,184 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>TaskFlow | Smart To-Do List</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css" />
 
     <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
 
-</head>
-
-<body>
-
+  <body>
     <div class="container">
+      <main class="todo-card">
+        <!-- ================= HEADER ================= -->
 
-        <main class="todo-card">
+        <header class="header">
+          <div class="header-text">
+            <h1>TaskFlow</h1>
+
+            <p class="header-texts">Your Personal Productivity Companion</p>
+          </div>
+
+          <button id="themeBtn" class="theme-btn">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </header>
+
+        <!-- ================= DATE & TIME ================= -->
+
+        <section class="date-section">
+          <div class="date-card">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span id="currentDate" class="datetime">Loading Date...</span>
+          </div>
 
-            <!-- ================= HEADER ================= -->
+          <div class="time-card">
+            <i class="fa-solid fa-clock"></i>
 
-            <header class="header">
+            <span id="currentTime" class="currenttime">Loading Time...</span>
+          </div>
+        </section>
 
-                <div class="header-text">
+        <!-- ================= STATS ================= -->
 
-                    <h1>TaskFlow</h1>
+        <section class="stats">
+          <div class="stat-card">
+            <i class="fa-solid fa-list-check"></i>
 
-                    <p class="header-texts">Your Personal Productivity Companion</p>
+            <h2 id="totalTasks">0</h2>
 
-                </div>
+            <p>Total</p>
+          </div>
 
-                <button id="themeBtn" class="theme-btn">
+          <div class="stat-card">
+            <i class="fa-solid fa-circle-check"></i>
 
-                    <i class="fa-solid fa-moon"></i>
+            <h2 id="completedTasks">0</h2>
 
-                </button>
+            <p>Completed</p>
+          </div>
 
-            </header>
+          <div class="stat-card">
+            <i class="fa-solid fa-hourglass-half"></i>
 
-            <!-- ================= DATE & TIME ================= -->
+            <h2 id="pendingTasks">0</h2>
 
-            <section class="date-section">
+            <p>Pending</p>
+          </div>
+        </section>
 
-                <div class="date-card">
+        <!-- ================= SEARCH ================= -->
 
-                    <i class="fa-solid fa-calendar-days"></i>
-                    <span id="currentDate" class="datetime">Loading Date...</span>
-                </div>
+        <section class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
 
-                <div class="time-card">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search your tasks..."
+          />
 
-                    <i class="fa-solid fa-clock"></i>
+          <div class="filter-box">
+            <label for="categoryFilter"> Filter by category: </label>
 
-                    <span id="currentTime" class="currenttime">Loading Time...</span>
+            <select id="categoryFilter">
+              <option value="All">All</option>
+              <option value="Study">📚 Study</option>
+              <option value="Work">💼 Work</option>
+              <option value="Finance">💰 Finance</option>
+              <option value="Sports">⚽ Sports</option>
+              <option value="Personal">👤 Personal</option>
+              <option value="Shopping">🛒 Shopping</option>
+            </select>
+          </div>
+        </section>
 
-                </div>
+        <!-- ================= ADD TASK ================= -->
 
-            </section>
+        <form id="taskForm" class="task-form">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="What do you need to do?"
+            autocomplete="off"
+            required
+          />
 
-            <!-- ================= STATS ================= -->
+          <select id="priority">
+            <option value="Low">🟢 Low</option>
+            <option value="Medium">🟡 Medium</option>
+            <option value="High">🔴 High</option>
+          </select>
 
-            <section class="stats">
+          <select id="category">
+            <option value="Study">📚 Study</option>
+            <option value="Work">💼 Work</option>
+            <option value="Finance">💰 Finance</option>
+            <option value="Sports">⚽ Sports</option>
+            <option value="Personal">👤 Personal</option>
+            <option value="Shopping">🛒 Shopping</option>
+          </select>
 
-                <div class="stat-card">
+          <input type="time" id="reminderTime" class="reminder-input" />
 
-                    <i class="fa-solid fa-list-check"></i>
+          <button type="submit" id="addTaskBtn">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </form>
 
-                    <h2 id="totalTasks">0</h2>
+        <!-- ================= TASKS ================= -->
 
-                    <p>Total</p>
+        <ul id="taskList" class="task-list"></ul>
 
-                </div>
+        <!-- ================= EMPTY STATE ================= -->
 
-                <div class="stat-card">
+        <section id="emptyState" class="empty-state">
+          <i class="fa-solid fa-clipboard-list"></i>
 
-                    <i class="fa-solid fa-circle-check"></i>
+          <h2>No Tasks Yet</h2>
 
-                    <h2 id="completedTasks">0</h2>
+          <p>Create your first task and start being productive.</p>
+        </section>
+      </main>
 
-                    <p>Completed</p>
-
-                </div>
-
-                <div class="stat-card">
-
-                    <i class="fa-solid fa-hourglass-half"></i>
-
-                    <h2 id="pendingTasks">0</h2>
-
-                    <p>Pending</p>
-
-                </div>
-
-            </section>
-
-            <!-- ================= SEARCH ================= -->
-
-            <section class="search-box">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input type="text" id="searchInput" placeholder="Search your tasks...">
-
-            </section>
-
-            <!-- ================= ADD TASK ================= -->
-
-            <form id="taskForm" class="task-form">
-
-                <input type="text" id="taskInput" placeholder="What do you need to do?" autocomplete="off" required>
-
-                <select id="priority">
-
-                    <option value="Low">🟢 Low</option>
-
-                    <option value="Medium">🟡 Medium</option>
-
-                    <option value="High">🔴 High</option>
-
-                </select>
-
-                <div class="actions">
-
-                    <button class="edit-btn">
-                        <i class="fa-solid fa-pen"></i>
-                    </button>
-                    <button class="delete-btn">
-                        <i class="fa-solid fa-square-plus"></i>
-                    </button>
-
-                </div>
-
-                </button>
-
-            </form>
-
-            <!-- ================= TASKS ================= -->
-
-            <ul id="taskList" class="task-list">
-
-            </ul>
-
-            <!-- ================= EMPTY STATE ================= -->
-
-            <section id="emptyState" class="empty-state">
-
-                <i class="fa-solid fa-clipboard-list"></i>
-
-                <h2>No Tasks Yet</h2>
-
-                <p>Create your first task and start being productive.</p>
-
-            </section>
-
-        </main>
-
-        <footer class="footer">
-            <p>
-                © 2026 TaskFlow • Built with
-                <i class="fa-solid fa-heart"></i>
-                by Chimelotam Aduma
-            </p>
-        </footer>
-
+      <footer class="footer">
+        <p>
+          © 2026 TaskFlow • Built with
+          <i class="fa-solid fa-heart"></i>
+          by Chimelotam Aduma
+        </p>
+      </footer>
     </div>
 
     <script src="js/script.js"></script>
-
-</body>
-
+  </body>
 </html>

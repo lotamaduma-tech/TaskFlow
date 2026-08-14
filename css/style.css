@@ -1,17 +1,7 @@
 /* ==========================================================
-   TASKFLOW V1.0
-   PART 1 - DESIGN SYSTEM
+   1. CSS VARIABLES / DESIGN TOKENS
 ========================================================== */
-
-/* ===========================
-   GOOGLE FONT
-=========================== */
-
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
-
-/* ===========================
-   CSS VARIABLES
-=========================== */
 
 :root {
   --primary: #6366f1;
@@ -38,15 +28,12 @@
   --transition: 0.3s ease;
 }
 
-/* ===========================
-   RESET
-=========================== */
-
+/* ==========================================================
+   2. RESET / GLOBAL STYLES
+========================================================== */
 * {
   margin: 0;
-
   padding: 0;
-
   box-sizing: border-box;
 }
 
@@ -54,63 +41,96 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: "Poppins", sans-serif;
-
-  background: linear-gradient(135deg, #667eea, #764ba2);
-
-  min-height: 100vh;
-
-  color: var(--text);
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: flex-start;
-
-  padding: 40px 20px;
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition);
 }
 
-/* ===========================
-   CONTAINER
-=========================== */
+input,
+select {
+  font-family: inherit;
+  outline: none;
+  border: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+i {
+  user-select: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+body,
+.todo-card,
+.task,
+.stat-card,
+.search-box,
+#taskInput,
+#priority,
+button {
+  transition: all 0.3s ease;
+}
+
+/* ==========================================================
+   3. BODY / MAIN CONTAINER
+========================================================== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
 
 .container {
   width: min(100%, 900px);
 }
 
-/* ===========================
-   MAIN CARD
-=========================== */
-
 .todo-card {
   background: rgba(255, 255, 255, 0.18);
-
   backdrop-filter: blur(20px);
-
   border: 1px solid rgba(255, 255, 255, 0.25);
-
   border-radius: 30px;
-
   padding: 35px;
-
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  animation: slideUp 0.7s ease;
 }
 
 .header-text p {
   color: var(--background);
 }
 
-/* ===========================
-   TYPOGRAPHY
-=========================== */
-
+/* ==========================================================
+   4. TYPOGRAPHY
+========================================================== */
 h1 {
   font-size: 3rem;
-
   font-weight: 700;
-
   color: white;
 }
 
@@ -126,116 +146,18 @@ small {
   color: var(--text-light);
 }
 
-/* ===========================
-   BUTTONS
-=========================== */
-
-button {
-  border: none;
-
-  outline: none;
-
-  cursor: pointer;
-
-  font-family: inherit;
-
-  transition: var(--transition);
-}
-
-/* ===========================
-   INPUTS
-=========================== */
-
-input,
-select {
-  font-family: inherit;
-
-  outline: none;
-
-  border: none;
-}
-
-/* ===========================
-   LINKS
-=========================== */
-
-a {
-  text-decoration: none;
-
-  color: inherit;
-}
-
-/* ===========================
-   ICONS
-=========================== */
-
-i {
-  user-select: none;
-}
-
-/* ===========================
-   SCROLLBAR
-=========================== */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.4);
-
-  border-radius: 20px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.7);
-}
-
-/* ===========================
-   RESPONSIVE
-=========================== */
-
-@media (max-width: 768px) {
-  body {
-    padding: 20px 12px;
-  }
-
-  .todo-card {
-    padding: 22px;
-
-    border-radius: 22px;
-  }
-
-  h1 {
-    font-size: 2.2rem;
-  }
-}
-
 /* ==========================================================
-   PART 2 - HEADER & DASHBOARD
+   5. HEADER
 ========================================================== */
-
-/* ===========================
-   HEADER
-=========================== */
-
 .header {
   display: flex;
-
   justify-content: space-between;
-
   align-items: flex-start;
-
   margin-bottom: 30px;
 }
 
 .header-texts {
   background: var(--primary-dark);
-
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -243,45 +165,27 @@ i {
 
 .logo h1 {
   color: #fff;
-
   font-size: 3rem;
-
   font-weight: 700;
-
   line-height: 1;
 }
 
 .logo p {
   margin-top: 10px;
-
-  color:;
-
+  color: ;
   font-size: 1rem;
 }
 
-/* ===========================
-   THEME BUTTON
-=========================== */
-
 #themeBtn {
   width: 60px;
-
   height: 60px;
-
   border-radius: 50%;
-
   background: #fff;
-
   color: var(--primary);
-
   font-size: 1.3rem;
-
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
   box-shadow: var(--shadow);
 }
 
@@ -289,10 +193,9 @@ i {
   transform: rotate(25deg) scale(1.08);
 }
 
-/* ===========================
-   DATE & TIME
-=========================== */
-
+/* ==========================================================
+   6. DATE & TIME
+========================================================== */
 .date-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -306,23 +209,14 @@ i {
 .date-card,
 .time-card {
   backdrop-filter: blur(1px);
-
   border-radius: 18px;
-
   padding: 18px 22px;
-
   display: flex;
-
   align-items: center;
-
   margin-top: 1px;
-
   gap: 14px;
-
   color: black;
-
   font-weight: 400;
-
   border: 2px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -332,31 +226,22 @@ i {
   color: var(--primary);
 }
 
-/* ===========================
-   STATS
-=========================== */
-
+/* ==========================================================
+   7. STATS
+========================================================== */
 .stats {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
   gap: 22px;
-
   margin-bottom: 30px;
 }
 
 .stat-card {
   background: white;
-
   border-radius: 22px;
-
   padding: 30px 20px;
-
   text-align: center;
-
   box-shadow: var(--shadow);
-
   transition: 0.35s;
 }
 
@@ -366,29 +251,20 @@ i {
 
 .stat-card i {
   font-size: 1.7rem;
-
   color: var(--primary);
-
   margin-bottom: 18px;
 }
 
 .stat-card h2 {
   font-size: 2.4rem;
-
   margin-bottom: 8px;
-
   font-weight: 700;
 }
 
 .stat-card span {
   color: var(--text-light);
-
   font-size: 1rem;
 }
-
-/* ===========================
-   CARD COLOURS
-=========================== */
 
 .total-card {
   border-top: 6px solid var(--primary);
@@ -402,14 +278,510 @@ i {
   border-top: 6px solid var(--warning);
 }
 
-/* ===========================
-   RESPONSIVE
-=========================== */
+/* ==========================================================
+   8. SEARCH
+========================================================== */
+.search-box {
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  margin-bottom: 16px;
+}
 
+.search-box i {
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.search-box input::placeholder {
+  color: #94a3b8;
+}
+
+/* ==========================================================
+   9. CATEGORY FILTER
+========================================================== */
+.filter-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filter-box label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 50px;
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--primary-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+#categoryFilter {
+  height: 45px;
+  min-width: 150px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* ==========================================================
+   10. TASK FORM
+========================================================== */
+#taskForm {
+  display: grid;
+  grid-template-columns: 2fr 150px 150px 150px 70px;
+  gap: 14px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+#taskForm button {
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35);
+}
+
+#taskForm button:hover {
+  transform: translateY(-3px);
+}
+
+#taskForm button:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================
+   11. TASK INPUTS
+========================================================== */
+#taskInput {
+  width: 100%;
+  height: 58px;
+  border-radius: 16px;
+  background: #fff;
+  padding: 0 20px;
+  color: var(--card);
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+}
+
+#taskInput::placeholder {
+  color: #1e252e;
+}
+
+#reminderTime {
+  width: 100%;
+  height: 58px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+#reminderTime:focus {
+  outline: 3px solid rgba(99, 102, 241, 0.25);
+}
+
+.reminder-label {
+  display: none;
+}
+
+#taskInput:focus,
+#priority:focus,
+#category:focus {
+  outline: 3px solid rgba(99, 102, 241, 0.25);
+}
+
+/* ==========================================================
+   12. PRIORITY / CATEGORY
+========================================================== */
+#priority,
+#category {
+  height: 58px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 0 18px;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.priority {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.priority.low {
+  background: #22c55e;
+}
+
+.priority.medium {
+  background: #f59e0b;
+}
+
+.priority.high {
+  background: #ef4444;
+}
+
+/* ==========================================================
+   13. TASK CARDS
+========================================================== */
+#taskList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.task {
+  background: white;
+  border-radius: 18px;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
+  transition: 0.35s;
+  animation: fadeIn 0.35s ease;
+}
+
+.task:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.task .left {
+  flex: 1;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.task input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: var(--primary);
+  margin-top: 5px;
+}
+
+.task h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.created-time {
+  display: block;
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.task.completed {
+  opacity: 0.75;
+}
+
+.task.completed h3 {
+  text-decoration: line-through;
+}
+
+.task.removing {
+  opacity: 0;
+  transform: translateX(60px);
+}
+
+/* ==========================================================
+   14. TASK ACTION BUTTONS
+========================================================== */
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.actions button {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.edit-btn {
+  background: transparent;
+  color: #6366f1;
+}
+
+.edit-btn:hover {
+  color: var(--surface);
+  transform: translateY(-3px);
+}
+
+.delete-btn {
+  background: transparent;
+  color: var(--danger);
+}
+
+.delete-btn:hover {
+  background: none;
+  color: rgb(129, 19, 5);
+  transform: translateY(-3px);
+}
+
+/* ==========================================================
+   15. EMPTY STATE
+========================================================== */
+#emptyState {
+  text-align: center;
+  margin-top: 45px;
+  padding: 50px 25px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  color: white;
+}
+
+#emptyState i {
+  font-size: 3.2rem;
+  margin-bottom: 20px;
+}
+
+#emptyState h2 {
+  margin-bottom: 12px;
+}
+
+#emptyState p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================
+   16. FOOTER
+========================================================== */
+.footer {
+  margin-top: 30px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+.footer p {
+  color: inherit;
+}
+
+.footer i {
+  color: #ef4444;
+  margin: 0 4px;
+  animation: pulse 1.8s infinite;
+}
+
+/* ==========================================================
+   17. ANIMATIONS
+========================================================== */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================
+   18. DARK MODE
+========================================================== */
+body.dark-mode {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #f8fafc;
+}
+
+body.dark-mode .todo-card {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .search-box {
+  background: #1e293b;
+}
+
+body.dark-mode .search-box input {
+  color: white;
+}
+
+body.dark-mode .search-box input::placeholder {
+  color: #94a3b8;
+}
+
+body.dark-mode #taskInput,
+body.dark-mode #priority,
+body.dark-mode #category {
+  background: var(--text);
+  color: var(--background);
+}
+
+body.dark-mode #categoryFilter {
+  background: var(--text);
+  color: var(--background);
+}
+
+.dark-mode #taskInput::placeholder {
+  color: var(--border);
+  opacity: 1;
+}
+
+body.dark-mode #reminderTime {
+  background: var(--text);
+  color: var(--background);
+}
+
+body.dark-mode #reminderTime:focus {
+  outline-color: rgba(129, 140, 248, 0.4);
+}
+
+body.dark-mode .task {
+  background: #1e293b;
+  color: var(--background);
+}
+
+body.dark-mode .task h3 {
+  color: white;
+}
+
+body.dark-mode .created-time {
+  color: var(--surface);
+}
+
+body.dark-mode .stat-card {
+  background: #1e293b;
+  color: white;
+}
+
+body.dark-mode .stat-card span {
+  color: #cbd5e1;
+}
+
+body.dark-mode .date-card,
+body.dark-mode .time-card {
+  background: #1e293b;
+  color: #F8FAFC;
+}
+
+body.dark-mode #emptyState {
+  background: #1e293b;
+}
+
+body.dark-mode .footer {
+  color: #cbd5e1;
+}
+
+/* ==========================================================
+   19. RESPONSIVE CSS
+========================================================== */
 @media (max-width: 768px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .todo-card {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
   .header {
     flex-direction: column;
-
     gap: 20px;
   }
 
@@ -448,694 +820,62 @@ i {
   .logo h1 {
     font-size: 2.3rem;
   }
-}
 
-/* ==========================================================
-   PART 3 - SEARCH & TASK FORM
-========================================================== */
+  .search-box {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
-/* ===========================
-   SEARCH BAR
-=========================== */
+  .search-box input {
+    width: 100%;
+    flex: 1 1 100%;
+  }
 
-.search-box {
-  background: #fff;
+  .filter-box {
+    width: 100%;
+    justify-content: space-between;
+  }
 
-  border-radius: 18px;
+  #categoryFilter {
+    flex: 1;
+    min-width: 0;
+  }
 
-  padding: 16px 20px;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 15px;
-
-  box-shadow: var(--shadow);
-
-  margin-bottom: 25px;
-}
-
-.search-box i {
-  color: var(--primary);
-
-  font-size: 1.2rem;
-}
-
-.search-box input {
-  flex: 1;
-
-  background: transparent;
-
-  font-size: 1rem;
-
-  color: var(--text);
-}
-
-.search-box input::placeholder {
-  color: #94a3b8;
-}
-
-/* ===========================
-   TASK FORM
-=========================== */
-
-#taskForm {
-  display: grid;
-
-  grid-template-columns: 2fr 170px 150px;
-
-  gap: 18px;
-
-  margin-bottom: 30px;
-}
-
-/* ===========================
-   TASK INPUT
-=========================== */
-
-#taskInput {
-  width: 100%;
-
-  height: 58px;
-
-  border-radius: 16px;
-
-  background: #fff;
-
-  padding: 0 20px;
-
-  color: var(--card);
-
-  font-size: 1rem;
-
-  box-shadow: var(--shadow);
-}
-
-#taskInput::placeholder {
-  color: #1e252e;
-}
-
-/* ===========================
-   PRIORITY DROPDOWN
-=========================== */
-
-#priority {
-  height: 58px;
-
-  background: #fff;
-
-  border-radius: 16px;
-
-  padding: 0 18px;
-
-  cursor: pointer;
-
-  font-size: 1rem;
-
-  box-shadow: var(--shadow);
-}
-
-/* ===========================
-   ADD BUTTON
-=========================== */
-
-#taskForm button {
-  height: 58px;
-
-  border-radius: 16px;
-
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-
-  color: white;
-
-  font-size: 1rem;
-
-  font-weight: 600;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  gap: 10px;
-
-  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35);
-}
-
-#taskForm button:hover {
-  transform: translateY(-3px);
-}
-
-#taskForm button:active {
-  transform: scale(0.97);
-}
-
-/* ===========================
-   INPUT FOCUS
-=========================== */
-
-#taskInput:focus,
-#priority:focus {
-  outline: 3px solid rgba(99, 102, 241, 0.25);
-}
-
-/* ===========================
-   MOBILE
-=========================== */
-
-@media (max-width: 768px) {
   #taskForm {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   #taskForm button {
     width: 100%;
   }
-}
 
-/* ==========================================================
-   PART 4 - TASK CARDS
-========================================================== */
-
-/* ===========================
-   TASK LIST
-=========================== */
-
-#taskList {
-  list-style: none;
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 18px;
-
-  margin-top: 15px;
-}
-
-/* ===========================
-   TASK CARD
-=========================== */
-
-.task {
-  background: white;
-
-  border-radius: 18px;
-
-  padding: 20px 22px;
-
-  display: flex;
-
-  justify-content: space-between;
-
-  align-items: center;
-
-  box-shadow: var(--shadow);
-
-  transition: 0.35s;
-
-  animation: fadeIn 0.35s ease;
-}
-
-.task:hover {
-  transform: translateY(-4px);
-}
-
-/* ===========================
-   LEFT SIDE
-=========================== */
-
-.task .left {
-  flex: 1;
-
-  display: flex;
-
-  gap: 18px;
-
-  align-items: flex-start;
-}
-
-/* ===========================
-   CUSTOM CHECKBOX
-=========================== */
-
-.task input[type="checkbox"] {
-  width: 22px;
-
-  height: 22px;
-
-  cursor: pointer;
-
-  accent-color: var(--primary);
-
-  margin-top: 5px;
-}
-
-/* ===========================
-   TASK TITLE
-=========================== */
-
-.task h3 {
-  font-size: 1.1rem;
-
-  font-weight: 600;
-
-  color: var(--text);
-
-  margin-bottom: 10px;
-}
-
-/* ===========================
-   CREATED TIME
-=========================== */
-
-.created-time {
-  display: block;
-
-  margin-top: 12px;
-
-  color: #94a3b8;
-
-  font-size: 0.85rem;
-}
-
-/* ===========================
-   COMPLETED TASK
-=========================== */
-
-.task.completed {
-  opacity: 0.75;
-}
-
-.task.completed h3 {
-  text-decoration: line-through;
-}
-
-/* ===========================
-   PRIORITY BADGES
-=========================== */
-
-.priority {
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 6px 14px;
-
-  border-radius: 50px;
-
-  font-size: 0.8rem;
-
-  font-weight: 600;
-
-  color: white;
-}
-
-/* LOW */
-
-.priority.low {
-  background: #22c55e;
-}
-
-/* MEDIUM */
-
-.priority.medium {
-  background: #f59e0b;
-}
-
-/* HIGH */
-
-.priority.high {
-  background: #ef4444;
-}
-
-/* ===========================
-   ACTION BUTTONS
-=========================== */
-.actions {
-  display: flex;
-
-  gap: 12px;
-}
-
-.actions button {
-  width: 46px;
-
-  height: 46px;
-
-  border: none;
-
-  border-radius: 12px;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  cursor: pointer;
-
-  transition: 0.3s;
-}
-
-.edit-btn {
-  background: transparent;
-
-  color: #6366f1;
-}
-
-.edit-btn:hover {
-  color: var(--surface);
-
-  transform: translateY(-3px);
-}
-
-.delete-btn {
-  background: transparent;
-
-  color: var(--danger);
-}
-
-.delete-btn:hover {
-  background: none;
-
-  color: rgb(129, 19, 5);
-
-  transform: translateY(-3px);
-}
-
-/* ===========================
-   EMPTY STATE
-=========================== */
-
-#emptyState {
-  text-align: center;
-
-  margin-top: 45px;
-
-  padding: 50px 25px;
-
-  background: rgba(255, 255, 255, 0.15);
-
-  border-radius: 20px;
-
-  color: white;
-}
-
-#emptyState i {
-  font-size: 3.2rem;
-
-  margin-bottom: 20px;
-}
-
-#emptyState h2 {
-  margin-bottom: 12px;
-}
-
-#emptyState p {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-/* ===========================
-   ANIMATIONS
-=========================== */
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-
-    transform: translateY(18px);
+  #taskInput,
+  #priority,
+  #category,
+  #reminderTime,
+  #taskForm button {
+    width: 100%;
   }
 
-  to {
-    opacity: 1;
-
-    transform: translateY(0);
+  .reminder-label {
+    display: block;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: -5px;
   }
-}
 
-/* ===========================
-   MOBILE
-=========================== */
-
-@media (max-width: 768px) {
   .task {
     flex-direction: column;
-
     align-items: flex-start;
-
     gap: 18px;
   }
 
   .actions {
     width: 100%;
-
     justify-content: flex-end;
   }
-}
-
-/* ==========================================================
-   PART 5 - DARK MODE & FINAL POLISH
-========================================================== */
-
-/* ===========================
-   GLOBAL TRANSITIONS
-=========================== */
-
-body,
-.todo-card,
-.task,
-.stat-card,
-.search-box,
-#taskInput,
-#priority,
-button {
-  transition: all 0.3s ease;
-}
-
-body.dark-mode .date-card,
-body.dark-mode .time-card {
-    background: #1E293B;
-    color: #F8FAFC;
-}
-
-/* ===========================
-   DARK MODE
-=========================== */
-
-body.dark-mode {
-  background: linear-gradient(135deg, #0f172a, #020617);
-
-  color: #f8fafc;
-}
-
-/* MAIN CARD */
-
-body.dark-mode .todo-card {
-  background: rgba(15, 23, 42, 0.88);
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* SEARCH */
-
-body.dark-mode .search-box {
-  background: #1e293b;
-}
-
-body.dark-mode .search-box input {
-  color: white;
-}
-
-body.dark-mode .search-box input::placeholder {
-  color: #94a3b8;
-}
-
-/* FORM */
-
-body.dark-mode #taskInput,
-body.dark-mode #priority {
-  background: var(--text);
-
-  color: var(--background);
-}
-
-.dark-mode #taskInput::placeholder {
-  color: var(--border);
-  opacity: 1;
-}
-
-/* TASKS */
-
-body.dark-mode .task {
-  background: #1e293b;
-
-  color: var(--background);
-}
-
-body.dark-mode .task h3 {
-  color: white;
-}
-
-body.dark-mode .created-time {
-  color: var(--surface);
-}
-
-/* STATS */
-
-body.dark-mode .stat-card {
-  background: #1e293b;
-
-  color: white;
-}
-
-body.dark-mode .stat-card span {
-  color: #cbd5e1;
-}
-
-/* DATE */
-
-body.dark-mode .date-card,
-body.dark-mode .time-card {
-  background: #1e293b;
-}
-
-/* EMPTY STATE */
-
-body.dark-mode #emptyState {
-  background: #1e293b;
-}
-
-/* ===========================
-   BUTTON EFFECTS
-=========================== */
-
-button:hover {
-  transform: translateY(-2px);
-}
-
-button:active {
-  transform: scale(0.96);
-}
-
-/* ===========================
-   TASK HOVER
-=========================== */
-
-.task:hover {
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
-}
-
-/* ===========================
-   DELETE ANIMATION
-=========================== */
-
-.task.removing {
-  opacity: 0;
-
-  transform: translateX(60px);
-}
-
-/* ===========================
-   SCROLL ANIMATION
-=========================== */
-
-.todo-card {
-  animation: slideUp 0.7s ease;
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-
-    transform: translateY(35px);
-  }
-
-  to {
-    opacity: 1;
-
-    transform: translateY(0);
-  }
-}
-
-/* ===========================
-   MOBILE
-=========================== */
-
-@media (max-width: 768px) {
-  .todo-card {
-    padding: 20px;
-  }
-
-  h1 {
-    font-size: 2rem;
-  }
-
-  .search-box {
-    padding: 14px;
-  }
-
-  .task {
-    padding: 18px;
-  }
-
-  .task h3 {
-    font-size: 1rem;
-  }
-
-  .actions {
-    width: 100%;
-
-    justify-content: flex-end;
-  }
-}
-
-/* ==========================================================
-   FOOTER
-========================================================== */
-
-.footer {
-  margin-top: 30px;
-
-  text-align: center;
-
-  color: rgba(255, 255, 255, 0.9);
-
-  font-size: 0.95rem;
-}
-
-.footer p {
-  color: inherit;
-}
-
-.footer i {
-  color: #ef4444;
-
-  margin: 0 4px;
-
-  animation: pulse 1.8s infinite;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.25);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-body.dark-mode .footer {
-  color: #cbd5e1;
 }
 
 @media (max-width: 480px) {
@@ -1145,7 +885,6 @@ body.dark-mode .footer {
 
   .todo-card {
     border-radius: 20px;
-
     padding: 18px;
   }
 
@@ -1160,13 +899,11 @@ body.dark-mode .footer {
   .date-card,
   .time-card {
     font-size: 0.9rem;
-
     padding: 15px;
   }
 
   .task {
     flex-direction: column;
-
     align-items: flex-start;
   }
 
@@ -1176,7 +913,39 @@ body.dark-mode .footer {
 
   .actions {
     width: 100%;
-
     justify-content: flex-end;
+  }
+
+  .search-box {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .filter-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .filter-box label {
+    font-size: 0.8rem;
+  }
+
+  #categoryFilter {
+    width: 100%;
+    height: 48px;
+  }
+
+  #taskForm {
+    gap: 10px;
+  }
+
+  #taskInput,
+  #priority,
+  #category,
+  #reminderTime,
+  #taskForm button {
+    height: 54px;
+    border-radius: 14px;
   }
 }
