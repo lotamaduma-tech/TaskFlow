@@ -395,7 +395,7 @@ i{
 
 .date-card,.time-card{
 
-    backdrop-filter:blur(15px);
+    backdrop-filter:blur(1px);
 
     border-radius:18px;
 
