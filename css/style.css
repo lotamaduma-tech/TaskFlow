@@ -3,1156 +3,904 @@
    PART 1 - DESIGN SYSTEM
 ========================================================== */
 
-
 /* ===========================
    GOOGLE FONT
 =========================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
-
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 /* ===========================
    CSS VARIABLES
 =========================== */
 
-:root{
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
 
-    --primary:#6366F1;
-    --primary-dark:#4F46E5;
-    --primary-light:#818CF8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: red;
 
-    --success:#22C55E;
-    --warning:#F59E0B;
-    --danger:red;
+  --background: #eef2ff;
+  --surface: #ffffff;
+  --card: #ffffff;
 
-    --background:#EEF2FF;
-    --surface:#FFFFFF;
-    --card:#FFFFFF;
+  --text: #1e293b;
+  --text-light: #64748b;
 
-    --text:#1E293B;
-    --text-light:#64748B;
+  --border: #e2e8f0;
 
-    --border:#E2E8F0;
+  --shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
 
-    --shadow:0 15px 40px rgba(0,0,0,.08);
+  --radius: 18px;
 
-    --radius:18px;
-
-    --transition:.3s ease;
-
+  --transition: 0.3s ease;
 }
-
-
 
 /* ===========================
    RESET
 =========================== */
 
-*{
+* {
+  margin: 0;
 
-    margin:0;
+  padding: 0;
 
-    padding:0;
-
-    box-sizing:border-box;
-
+  box-sizing: border-box;
 }
 
-
-
-html{
-
-    scroll-behavior:smooth;
-
+html {
+  scroll-behavior: smooth;
 }
 
+body {
+  font-family: "Poppins", sans-serif;
 
+  background: linear-gradient(135deg, #667eea, #764ba2);
 
-body{
+  min-height: 100vh;
 
-    font-family:'Poppins',sans-serif;
+  color: var(--text);
 
-    background:linear-gradient(135deg,#667EEA,#764BA2);
+  display: flex;
 
-    min-height:100vh;
+  justify-content: center;
 
-    color:var(--text);
+  align-items: flex-start;
 
-    display:flex;
-
-    justify-content:center;
-
-    align-items:flex-start;
-
-    padding:40px 20px;
-
+  padding: 40px 20px;
 }
-
-
 
 /* ===========================
    CONTAINER
 =========================== */
 
-.container{
-
-    width:min(100%,900px);
-
+.container {
+  width: min(100%, 900px);
 }
-
-
 
 /* ===========================
    MAIN CARD
 =========================== */
 
-.todo-card{
+.todo-card {
+  background: rgba(255, 255, 255, 0.18);
 
-    background:rgba(255,255,255,.18);
+  backdrop-filter: blur(20px);
 
-    backdrop-filter:blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 
-    border:1px solid rgba(255,255,255,.25);
+  border-radius: 30px;
 
-    border-radius:30px;
+  padding: 35px;
 
-    padding:35px;
-
-    box-shadow:0 20px 60px rgba(0,0,0,.18);
-
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
 }
 
 .header-text p {
-    color: var(--background);
+  color: var(--background);
 }
 
 /* ===========================
    TYPOGRAPHY
 =========================== */
 
-h1{
+h1 {
+  font-size: 3rem;
 
-    font-size:3rem;
+  font-weight: 700;
 
-    font-weight:700;
-
-    color:white;
-
+  color: white;
 }
 
-
-
-h2{
-
-    font-size:1.4rem;
-
+h2 {
+  font-size: 1.4rem;
 }
 
-
-
-p{
-
-    color: var(--primary);
-
+p {
+  color: var(--primary);
 }
 
-
-
-small{
-
-    color:var(--text-light);
-
+small {
+  color: var(--text-light);
 }
-
-
 
 /* ===========================
    BUTTONS
 =========================== */
 
-button{
+button {
+  border: none;
 
-    border:none;
+  outline: none;
 
-    outline:none;
+  cursor: pointer;
 
-    cursor:pointer;
+  font-family: inherit;
 
-    font-family:inherit;
-
-    transition:var(--transition);
-
+  transition: var(--transition);
 }
-
-
 
 /* ===========================
    INPUTS
 =========================== */
 
 input,
-select{
+select {
+  font-family: inherit;
 
-    font-family:inherit;
+  outline: none;
 
-    outline:none;
-
-    border:none;
-
+  border: none;
 }
-
-
 
 /* ===========================
    LINKS
 =========================== */
 
-a{
+a {
+  text-decoration: none;
 
-    text-decoration:none;
-
-    color:inherit;
-
+  color: inherit;
 }
-
-
 
 /* ===========================
    ICONS
 =========================== */
 
-i{
-
-    user-select:none;
-
+i {
+  user-select: none;
 }
-
-
 
 /* ===========================
    SCROLLBAR
 =========================== */
 
-::-webkit-scrollbar{
-
-    width:8px;
-
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-::-webkit-scrollbar-track{
-
-    background:transparent;
-
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-::-webkit-scrollbar-thumb{
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
 
-    background:rgba(255,255,255,.4);
-
-    border-radius:20px;
-
+  border-radius: 20px;
 }
 
-::-webkit-scrollbar-thumb:hover{
-
-    background:rgba(255,255,255,.7);
-
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.7);
 }
-
-
 
 /* ===========================
    RESPONSIVE
 =========================== */
 
-@media(max-width:768px){
+@media (max-width: 768px) {
+  body {
+    padding: 20px 12px;
+  }
 
-    body{
+  .todo-card {
+    padding: 22px;
 
-        padding:20px 12px;
+    border-radius: 22px;
+  }
 
-    }
-
-    .todo-card{
-
-        padding:22px;
-
-        border-radius:22px;
-
-    }
-
-    h1{
-
-        font-size:2.2rem;
-
-    }
-
+  h1 {
+    font-size: 2.2rem;
+  }
 }
 
 /* ==========================================================
    PART 2 - HEADER & DASHBOARD
 ========================================================== */
 
-
 /* ===========================
    HEADER
 =========================== */
 
-.header{
+.header {
+  display: flex;
 
-    display:flex;
+  justify-content: space-between;
 
-    justify-content:space-between;
+  align-items: flex-start;
 
-    align-items:flex-start;
-
-    margin-bottom:30px;
-
+  margin-bottom: 30px;
 }
 
 .header-texts {
-   background: var(--primary-dark);
+  background: var(--primary-dark);
 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.logo h1{
+.logo h1 {
+  color: #fff;
 
-    color:#fff;
+  font-size: 3rem;
 
-    font-size:3rem;
+  font-weight: 700;
 
-    font-weight:700;
-
-    line-height:1;
-
+  line-height: 1;
 }
 
-.logo p{
+.logo p {
+  margin-top: 10px;
 
-    margin-top:10px;
+  color:;
 
-    color:;
-
-    font-size:1rem;
-
+  font-size: 1rem;
 }
-
-
 
 /* ===========================
    THEME BUTTON
 =========================== */
 
-#themeBtn{
+#themeBtn {
+  width: 60px;
 
-    width:60px;
+  height: 60px;
 
-    height:60px;
+  border-radius: 50%;
 
-    border-radius:50%;
+  background: #fff;
 
-    background:#fff;
+  color: var(--primary);
 
-    color:var(--primary);
+  font-size: 1.3rem;
 
-    font-size:1.3rem;
+  display: flex;
 
-    display:flex;
+  justify-content: center;
 
-    justify-content:center;
+  align-items: center;
 
-    align-items:center;
-
-    box-shadow:var(--shadow);
-
+  box-shadow: var(--shadow);
 }
 
-#themeBtn:hover{
-
-    transform:rotate(25deg) scale(1.08);
-
+#themeBtn:hover {
+  transform: rotate(25deg) scale(1.08);
 }
-
-
 
 /* ===========================
    DATE & TIME
 =========================== */
 
-.date-section{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-    background-color: none;
-    color: inherit;
-    margin-bottom:30px;
-    text-align: center;
+.date-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  background-color: none;
+  color: inherit;
+  margin-bottom: 30px;
+  text-align: center;
 }
 
-.date-card,.time-card{
+.date-card,
+.time-card {
+  backdrop-filter: blur(1px);
 
-    backdrop-filter:blur(1px);
+  border-radius: 18px;
 
-    border-radius:18px;
+  padding: 18px 22px;
 
-    padding:18px 22px;
+  display: flex;
 
-    display:flex;
+  align-items: center;
 
-    align-items:center;
-    
-    margin-top: 1px;
+  margin-top: 1px;
 
-    gap: 14px;
+  gap: 14px;
 
-    color: black;
+  color: black;
 
-    font-weight: 400;
+  font-weight: 400;
 
-    border:2px solid rgba(255,255,255,.15);
-
+  border: 2px solid rgba(255, 255, 255, 0.15);
 }
 
 .date-card i,
-
-.time-card i{
-
-    font-size:1.2rem;
-    color: var(--primary);
-
+.time-card i {
+  font-size: 1.2rem;
+  color: var(--primary);
 }
-
-
 
 /* ===========================
    STATS
 =========================== */
 
-.stats{
+.stats {
+  display: grid;
 
-    display:grid;
+  grid-template-columns: repeat(3, 1fr);
 
-    grid-template-columns:repeat(3,1fr);
+  gap: 22px;
 
-    gap:22px;
-
-    margin-bottom:30px;
-
+  margin-bottom: 30px;
 }
 
-.stat-card{
+.stat-card {
+  background: white;
 
-    background:white;
+  border-radius: 22px;
 
-    border-radius:22px;
+  padding: 30px 20px;
 
-    padding:30px 20px;
+  text-align: center;
 
-    text-align:center;
+  box-shadow: var(--shadow);
 
-    box-shadow:var(--shadow);
-
-    transition:.35s;
-
+  transition: 0.35s;
 }
 
-.stat-card:hover{
-
-    transform:translateY(-6px);
-
+.stat-card:hover {
+  transform: translateY(-6px);
 }
 
-.stat-card i{
+.stat-card i {
+  font-size: 1.7rem;
 
-    font-size:1.7rem;
+  color: var(--primary);
 
-    color:var(--primary);
-
-    margin-bottom:18px;
-
+  margin-bottom: 18px;
 }
 
-.stat-card h2{
+.stat-card h2 {
+  font-size: 2.4rem;
 
-    font-size:2.4rem;
+  margin-bottom: 8px;
 
-    margin-bottom:8px;
-
-    font-weight:700;
-
+  font-weight: 700;
 }
 
-.stat-card span{
+.stat-card span {
+  color: var(--text-light);
 
-    color:var(--text-light);
-
-    font-size:1rem;
-
+  font-size: 1rem;
 }
-
-
 
 /* ===========================
    CARD COLOURS
 =========================== */
 
-.total-card{
-
-    border-top:6px solid var(--primary);
-
+.total-card {
+  border-top: 6px solid var(--primary);
 }
 
-.completed-card{
-
-    border-top:6px solid var(--success);
-
+.completed-card {
+  border-top: 6px solid var(--success);
 }
 
-.pending-card{
-
-    border-top:6px solid var(--warning);
-
+.pending-card {
+  border-top: 6px solid var(--warning);
 }
-
-
 
 /* ===========================
    RESPONSIVE
 =========================== */
 
-@media(max-width:768px){
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
 
-    .header{
+    gap: 20px;
+  }
 
-        flex-direction:column;
+  #themeBtn {
+    align-self: flex-end;
+    margin-top: -20px;
+  }
 
-        gap:20px;
+  .date-section {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
 
-    }
+  .date-card,
+  .time-card {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 18px;
+    font-size: 0.95rem;
+  }
 
-    #themeBtn{
+  .date-card i,
+  .time-card i {
+    font-size: 1.1rem;
+  }
 
-        align-self:flex-end;
+  .datetime,
+  .currenttime {
+    text-align: center;
+  }
 
-    }
+  .stats {
+    grid-template-columns: 1fr;
+  }
 
-    .datetime{
-
-        grid-template-columns:1fr;
-
-    }
-
-    .stats{
-
-        grid-template-columns:1fr;
-
-    }
-
-    .logo h1{
-
-        font-size:2.3rem;
-
-    }
-
+  .logo h1 {
+    font-size: 2.3rem;
+  }
 }
 
 /* ==========================================================
    PART 3 - SEARCH & TASK FORM
 ========================================================== */
 
-
 /* ===========================
    SEARCH BAR
 =========================== */
 
-.search-box{
+.search-box {
+  background: #fff;
 
-    background:#fff;
+  border-radius: 18px;
 
-    border-radius:18px;
+  padding: 16px 20px;
 
-    padding:16px 20px;
+  display: flex;
 
-    display:flex;
+  align-items: center;
 
-    align-items:center;
+  gap: 15px;
 
-    gap:15px;
+  box-shadow: var(--shadow);
 
-    box-shadow:var(--shadow);
-
-    margin-bottom:25px;
-
+  margin-bottom: 25px;
 }
 
-.search-box i{
+.search-box i {
+  color: var(--primary);
 
-    color:var(--primary);
-
-    font-size:1.2rem;
-
+  font-size: 1.2rem;
 }
 
-.search-box input{
+.search-box input {
+  flex: 1;
 
-    flex:1;
+  background: transparent;
 
-    background:transparent;
+  font-size: 1rem;
 
-    font-size:1rem;
-
-    color:var(--text);
-
+  color: var(--text);
 }
 
-.search-box input::placeholder{
-
-    color:#94A3B8;
-
+.search-box input::placeholder {
+  color: #94a3b8;
 }
-
-
 
 /* ===========================
    TASK FORM
 =========================== */
 
-#taskForm{
+#taskForm {
+  display: grid;
 
-    display:grid;
+  grid-template-columns: 2fr 170px 150px;
 
-    grid-template-columns:2fr 170px 150px;
+  gap: 18px;
 
-    gap:18px;
-
-    margin-bottom:30px;
-
+  margin-bottom: 30px;
 }
-
-
 
 /* ===========================
    TASK INPUT
 =========================== */
 
-#taskInput{
+#taskInput {
+  width: 100%;
 
-    width:100%;
+  height: 58px;
 
-    height:58px;
+  border-radius: 16px;
 
-    border-radius:16px;
+  background: #fff;
 
-    background:#fff;
+  padding: 0 20px;
 
-    padding:0 20px;
+  color: var(--card);
 
-    color: var(--card);
+  font-size: 1rem;
 
-    font-size:1rem;
-
-    box-shadow:var(--shadow);
-
+  box-shadow: var(--shadow);
 }
 
-#taskInput::placeholder{
-
-    color:#1e252e;
-
+#taskInput::placeholder {
+  color: #1e252e;
 }
-
-
 
 /* ===========================
    PRIORITY DROPDOWN
 =========================== */
 
-#priority{
+#priority {
+  height: 58px;
 
-    height:58px;
+  background: #fff;
 
-    background:#fff;
+  border-radius: 16px;
 
-    border-radius:16px;
+  padding: 0 18px;
 
-    padding:0 18px;
+  cursor: pointer;
 
-    cursor:pointer;
+  font-size: 1rem;
 
-    font-size:1rem;
-
-    box-shadow:var(--shadow);
-
+  box-shadow: var(--shadow);
 }
-
-
 
 /* ===========================
    ADD BUTTON
 =========================== */
 
-#taskForm button{
+#taskForm button {
+  height: 58px;
 
-    height:58px;
+  border-radius: 16px;
 
-    border-radius:16px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
 
-    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color: white;
 
-    color:white;
+  font-size: 1rem;
 
-    font-size:1rem;
+  font-weight: 600;
 
-    font-weight:600;
+  display: flex;
 
-    display:flex;
+  justify-content: center;
 
-    justify-content:center;
+  align-items: center;
 
-    align-items:center;
+  gap: 10px;
 
-    gap:10px;
-
-    box-shadow:0 12px 30px rgba(99,102,241,.35);
-
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35);
 }
 
-#taskForm button:hover{
-
-    transform:translateY(-3px);
-
+#taskForm button:hover {
+  transform: translateY(-3px);
 }
 
-#taskForm button:active{
-
-    transform:scale(.97);
-
+#taskForm button:active {
+  transform: scale(0.97);
 }
-
-
 
 /* ===========================
    INPUT FOCUS
 =========================== */
 
 #taskInput:focus,
-
-#priority:focus{
-
-    outline:3px solid rgba(99,102,241,.25);
-
+#priority:focus {
+  outline: 3px solid rgba(99, 102, 241, 0.25);
 }
-
-
 
 /* ===========================
    MOBILE
 =========================== */
 
-@media(max-width:768px){
+@media (max-width: 768px) {
+  #taskForm {
+    grid-template-columns: 1fr;
+  }
 
-    #taskForm{
-
-        grid-template-columns:1fr;
-
-    }
-
-    #taskForm button{
-
-        width:100%;
-
-    }
-
+  #taskForm button {
+    width: 100%;
+  }
 }
 
 /* ==========================================================
    PART 4 - TASK CARDS
 ========================================================== */
 
-
 /* ===========================
    TASK LIST
 =========================== */
 
-#taskList{
+#taskList {
+  list-style: none;
 
-    list-style:none;
+  display: flex;
 
-    display:flex;
+  flex-direction: column;
 
-    flex-direction:column;
+  gap: 18px;
 
-    gap:18px;
-
-    margin-top:15px;
-
+  margin-top: 15px;
 }
-
-
 
 /* ===========================
    TASK CARD
 =========================== */
 
-.task{
+.task {
+  background: white;
 
-    background:white;
+  border-radius: 18px;
 
-    border-radius:18px;
+  padding: 20px 22px;
 
-    padding:20px 22px;
+  display: flex;
 
-    display:flex;
+  justify-content: space-between;
 
-    justify-content:space-between;
+  align-items: center;
 
-    align-items:center;
+  box-shadow: var(--shadow);
 
-    box-shadow:var(--shadow);
+  transition: 0.35s;
 
-    transition:.35s;
-
-    animation:fadeIn .35s ease;
-
+  animation: fadeIn 0.35s ease;
 }
 
-.task:hover{
-
-    transform:translateY(-4px);
-
+.task:hover {
+  transform: translateY(-4px);
 }
-
-
 
 /* ===========================
    LEFT SIDE
 =========================== */
 
-.task .left{
+.task .left {
+  flex: 1;
 
+  display: flex;
 
-    flex:1;
+  gap: 18px;
 
-    display:flex;
-
-    gap:18px;
-
-    align-items:flex-start;
-
+  align-items: flex-start;
 }
-
-
 
 /* ===========================
    CUSTOM CHECKBOX
 =========================== */
 
-.task input[type="checkbox"]{
+.task input[type="checkbox"] {
+  width: 22px;
 
-    width:22px;
+  height: 22px;
 
-    height:22px;
+  cursor: pointer;
 
-    cursor:pointer;
+  accent-color: var(--primary);
 
-    accent-color:var(--primary);
-
-    margin-top:5px;
-
+  margin-top: 5px;
 }
-
-
 
 /* ===========================
    TASK TITLE
 =========================== */
 
-.task h3{
+.task h3 {
+  font-size: 1.1rem;
 
-    font-size:1.1rem;
+  font-weight: 600;
 
-    font-weight:600;
+  color: var(--text);
 
-    color:var(--text);
-
-    margin-bottom:10px;
-
+  margin-bottom: 10px;
 }
-
-
 
 /* ===========================
    CREATED TIME
 =========================== */
 
-.created-time{
+.created-time {
+  display: block;
 
-    display:block;
+  margin-top: 12px;
 
-    margin-top:12px;
+  color: #94a3b8;
 
-    color:#94A3B8;
-
-    font-size:.85rem;
-
+  font-size: 0.85rem;
 }
-
-
 
 /* ===========================
    COMPLETED TASK
 =========================== */
 
-.task.completed{
-
-    opacity:.75;
-
+.task.completed {
+  opacity: 0.75;
 }
 
-.task.completed h3{
-
-    text-decoration:line-through;
-
+.task.completed h3 {
+  text-decoration: line-through;
 }
-
-
 
 /* ===========================
    PRIORITY BADGES
 =========================== */
 
-.priority{
+.priority {
+  display: inline-flex;
 
-    display:inline-flex;
+  align-items: center;
 
-    align-items:center;
+  justify-content: center;
 
-    justify-content:center;
+  padding: 6px 14px;
 
-    padding:6px 14px;
+  border-radius: 50px;
 
-    border-radius:50px;
+  font-size: 0.8rem;
 
-    font-size:.8rem;
+  font-weight: 600;
 
-    font-weight:600;
-
-    color:white;
-
+  color: white;
 }
-
-
 
 /* LOW */
 
-.priority.low{
-
-    background:#22C55E;
-
+.priority.low {
+  background: #22c55e;
 }
-
-
 
 /* MEDIUM */
 
-.priority.medium{
-
-    background:#F59E0B;
-
+.priority.medium {
+  background: #f59e0b;
 }
-
-
 
 /* HIGH */
 
-.priority.high{
-
-    background:#EF4444;
-
+.priority.high {
+  background: #ef4444;
 }
-
-
 
 /* ===========================
    ACTION BUTTONS
 =========================== */
-.actions{
+.actions {
+  display: flex;
 
-    display:flex;
-
-    gap:12px;
-
+  gap: 12px;
 }
 
+.actions button {
+  width: 46px;
 
+  height: 46px;
 
-.actions button{
+  border: none;
 
-    width:46px;
+  border-radius: 12px;
 
-    height:46px;
+  display: flex;
 
-    border:none;
+  justify-content: center;
 
-    border-radius:12px;
+  align-items: center;
 
-    display:flex;
+  cursor: pointer;
 
-    justify-content:center;
-
-    align-items:center;
-
-    cursor:pointer;
-
-    transition:.3s;
-
+  transition: 0.3s;
 }
 
+.edit-btn {
+  background: transparent;
 
-
-.edit-btn{
-
-    background: transparent;
-
-    color:#6366F1;
-
+  color: #6366f1;
 }
 
+.edit-btn:hover {
+  color: var(--surface);
 
-
-.edit-btn:hover{
-
-
-    color: var(--surface);
-
-    transform:translateY(-3px);
-
+  transform: translateY(-3px);
 }
 
+.delete-btn {
+  background: transparent;
 
-
-.delete-btn{
-
-    background: transparent;
-
-    color: var(--danger);
-
+  color: var(--danger);
 }
 
+.delete-btn:hover {
+  background: none;
 
+  color: rgb(129, 19, 5);
 
-.delete-btn:hover{
-
-    background: none;
-
-    color: rgb(129, 19, 5);
-
-    transform:translateY(-3px);
-
+  transform: translateY(-3px);
 }
 
 /* ===========================
    EMPTY STATE
 =========================== */
 
-#emptyState{
+#emptyState {
+  text-align: center;
 
-    text-align:center;
+  margin-top: 45px;
 
-    margin-top:45px;
+  padding: 50px 25px;
 
-    padding:50px 25px;
+  background: rgba(255, 255, 255, 0.15);
 
-    background:rgba(255,255,255,.15);
+  border-radius: 20px;
 
-    border-radius:20px;
-
-    color:white;
-
+  color: white;
 }
 
-#emptyState i{
+#emptyState i {
+  font-size: 3.2rem;
 
-    font-size:3.2rem;
-
-    margin-bottom:20px;
-
+  margin-bottom: 20px;
 }
 
-#emptyState h2{
-
-    margin-bottom:12px;
-
+#emptyState h2 {
+  margin-bottom: 12px;
 }
 
-#emptyState p{
-
-    color:rgba(255,255,255,.85);
-
+#emptyState p {
+  color: rgba(255, 255, 255, 0.85);
 }
-
-
 
 /* ===========================
    ANIMATIONS
 =========================== */
 
-@keyframes fadeIn{
+@keyframes fadeIn {
+  from {
+    opacity: 0;
 
-    from{
+    transform: translateY(18px);
+  }
 
-        opacity:0;
+  to {
+    opacity: 1;
 
-        transform:translateY(18px);
-
-    }
-
-    to{
-
-        opacity:1;
-
-        transform:translateY(0);
-
-    }
-
+    transform: translateY(0);
+  }
 }
-
-
 
 /* ===========================
    MOBILE
 =========================== */
 
-@media(max-width:768px){
+@media (max-width: 768px) {
+  .task {
+    flex-direction: column;
 
-    .task{
+    align-items: flex-start;
 
-        flex-direction:column;
+    gap: 18px;
+  }
 
-        align-items:flex-start;
+  .actions {
+    width: 100%;
 
-        gap:18px;
-
-    }
-
-    .actions{
-
-        width:100%;
-
-        justify-content:flex-end;
-
-    }
-
+    justify-content: flex-end;
+  }
 }
 
 /* ==========================================================
    PART 5 - DARK MODE & FINAL POLISH
 ========================================================== */
-
 
 /* ===========================
    GLOBAL TRANSITIONS
@@ -1165,389 +913,270 @@ body,
 .search-box,
 #taskInput,
 #priority,
-button{
-
-    transition:all .3s ease;
-
+button {
+  transition: all 0.3s ease;
 }
 
-
+body.dark-mode .date-card,
+body.dark-mode .time-card {
+    background: #1E293B;
+    color: #F8FAFC;
+}
 
 /* ===========================
    DARK MODE
 =========================== */
 
-body.dark-mode{
+body.dark-mode {
+  background: linear-gradient(135deg, #0f172a, #020617);
 
-    background:linear-gradient(135deg,#0F172A,#020617);
-
-    color:#F8FAFC;
-
+  color: #f8fafc;
 }
-
-
 
 /* MAIN CARD */
 
-body.dark-mode .todo-card{
+body.dark-mode .todo-card {
+  background: rgba(15, 23, 42, 0.88);
 
-    background:rgba(15,23,42,.88);
-
-    border:1px solid rgba(255,255,255,.08);
-
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
-
-
 
 /* SEARCH */
 
-body.dark-mode .search-box{
-
-    background:#1E293B;
-
+body.dark-mode .search-box {
+  background: #1e293b;
 }
 
-body.dark-mode .search-box input{
-
-    color:white;
-
+body.dark-mode .search-box input {
+  color: white;
 }
 
-body.dark-mode .search-box input::placeholder{
-
-    color:#94A3B8;
-
+body.dark-mode .search-box input::placeholder {
+  color: #94a3b8;
 }
-
-
 
 /* FORM */
 
 body.dark-mode #taskInput,
+body.dark-mode #priority {
+  background: var(--text);
 
-body.dark-mode #priority{
-
-    background: var(--text);
-
-    color:var(--background);
-
+  color: var(--background);
 }
 
 .dark-mode #taskInput::placeholder {
-    color:var(--border);
-    opacity: 1;
+  color: var(--border);
+  opacity: 1;
 }
-
-
 
 /* TASKS */
 
-body.dark-mode .task{
+body.dark-mode .task {
+  background: #1e293b;
 
-    background:#1E293B;
-
-    color: var(--background);
-
+  color: var(--background);
 }
 
-body.dark-mode .task h3{
-
-    color:white;
-
+body.dark-mode .task h3 {
+  color: white;
 }
 
-body.dark-mode .created-time{
-
-    color:var(--surface);
-
+body.dark-mode .created-time {
+  color: var(--surface);
 }
-
-
 
 /* STATS */
 
-body.dark-mode .stat-card{
+body.dark-mode .stat-card {
+  background: #1e293b;
 
-    background:#1E293B;
-
-    color:white;
-
+  color: white;
 }
 
-body.dark-mode .stat-card span{
-
-    color:#CBD5E1;
-
+body.dark-mode .stat-card span {
+  color: #cbd5e1;
 }
-
-
 
 /* DATE */
 
 body.dark-mode .date-card,
-
-body.dark-mode .time-card{
-
-    background:#1E293B;
-
+body.dark-mode .time-card {
+  background: #1e293b;
 }
-
-
 
 /* EMPTY STATE */
 
-body.dark-mode #emptyState{
-
-    background:#1E293B;
-
+body.dark-mode #emptyState {
+  background: #1e293b;
 }
-
-
 
 /* ===========================
    BUTTON EFFECTS
 =========================== */
 
-button:hover{
-
-    transform:translateY(-2px);
-
+button:hover {
+  transform: translateY(-2px);
 }
 
-button:active{
-
-    transform:scale(.96);
-
+button:active {
+  transform: scale(0.96);
 }
-
-
 
 /* ===========================
    TASK HOVER
 =========================== */
 
-.task:hover{
-
-    box-shadow:0 18px 40px rgba(0,0,0,.18);
-
+.task:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
 }
-
-
 
 /* ===========================
    DELETE ANIMATION
 =========================== */
 
-.task.removing{
+.task.removing {
+  opacity: 0;
 
-    opacity:0;
-
-    transform:translateX(60px);
-
+  transform: translateX(60px);
 }
-
-
 
 /* ===========================
    SCROLL ANIMATION
 =========================== */
 
-.todo-card{
-
-    animation:slideUp .7s ease;
-
+.todo-card {
+  animation: slideUp 0.7s ease;
 }
 
+@keyframes slideUp {
+  from {
+    opacity: 0;
 
+    transform: translateY(35px);
+  }
 
-@keyframes slideUp{
+  to {
+    opacity: 1;
 
-    from{
-
-        opacity:0;
-
-        transform:translateY(35px);
-
-    }
-
-    to{
-
-        opacity:1;
-
-        transform:translateY(0);
-
-    }
-
+    transform: translateY(0);
+  }
 }
-
-
 
 /* ===========================
    MOBILE
 =========================== */
 
-@media(max-width:768px){
+@media (max-width: 768px) {
+  .todo-card {
+    padding: 20px;
+  }
 
-    .todo-card{
+  h1 {
+    font-size: 2rem;
+  }
 
-        padding:20px;
+  .search-box {
+    padding: 14px;
+  }
 
-    }
+  .task {
+    padding: 18px;
+  }
 
-    h1{
+  .task h3 {
+    font-size: 1rem;
+  }
 
-        font-size:2rem;
+  .actions {
+    width: 100%;
 
-    }
-
-    .search-box{
-
-        padding:14px;
-
-    }
-
-    .task{
-
-        padding:18px;
-
-    }
-
-    .task h3{
-
-        font-size:1rem;
-
-    }
-
-    .actions{
-
-        width:100%;
-
-        justify-content:flex-end;
-
-    }
-
+    justify-content: flex-end;
+  }
 }
 
 /* ==========================================================
    FOOTER
 ========================================================== */
 
-.footer{
+.footer {
+  margin-top: 30px;
 
-    margin-top:30px;
+  text-align: center;
 
-    text-align:center;
+  color: rgba(255, 255, 255, 0.9);
 
-    color:rgba(255,255,255,.9);
-
-    font-size:.95rem;
-
+  font-size: 0.95rem;
 }
 
-.footer p{
-
-    color:inherit;
-
+.footer p {
+  color: inherit;
 }
 
-.footer i{
+.footer i {
+  color: #ef4444;
 
-    color:#EF4444;
+  margin: 0 4px;
 
-    margin:0 4px;
-
-    animation:pulse 1.8s infinite;
-
+  animation: pulse 1.8s infinite;
 }
 
-@keyframes pulse{
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
 
-    0%{
+  50% {
+    transform: scale(1.25);
+  }
 
-        transform:scale(1);
-
-    }
-
-    50%{
-
-        transform:scale(1.25);
-
-    }
-
-    100%{
-
-        transform:scale(1);
-
-    }
-
+  100% {
+    transform: scale(1);
+  }
 }
 
-body.dark-mode .footer{
-
-    color:#CBD5E1;
-
+body.dark-mode .footer {
+  color: #cbd5e1;
 }
 
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
 
+  .todo-card {
+    border-radius: 20px;
 
-@media(max-width:480px){
+    padding: 18px;
+  }
 
-    body{
+  .logo h1 {
+    font-size: 1.8rem;
+  }
 
-        padding:12px;
+  .stat-card h2 {
+    font-size: 2rem;
+  }
 
-    }
+  .date-card,
+  .time-card {
+    font-size: 0.9rem;
 
-    .todo-card{
+    padding: 15px;
+  }
 
-        border-radius:20px;
+  .task {
+    flex-direction: column;
 
-        padding:18px;
+    align-items: flex-start;
+  }
 
-    }
+  .left {
+    width: 100%;
+  }
 
-    .logo h1{
+  .actions {
+    width: 100%;
 
-        font-size:1.8rem;
-
-    }
-
-    .stat-card h2{
-
-        font-size:2rem;
-
-    }
-
-    .date-card,
-
-    .time-card{
-
-        font-size:.9rem;
-
-        padding:15px;
-
-    }
-
-    .task{
-
-        flex-direction:column;
-
-        align-items:flex-start;
-
-    }
-
-    .left{
-
-        width:100%;
-
-    }
-
-    .actions{
-
-        width:100%;
-
-        justify-content:flex-end;
-
-    }
-
+    justify-content: flex-end;
+  }
 }
