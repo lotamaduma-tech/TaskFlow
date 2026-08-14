@@ -1247,9 +1247,11 @@ body.dark-mode .task{
 
     background:#1E293B;
 
+    color: var(--background);
+
 }
 
-body.dark-mode .task h2{
+body.dark-mode .task h3{
 
     color:white;
 
@@ -1257,7 +1259,7 @@ body.dark-mode .task h2{
 
 body.dark-mode .created-time{
 
-    color:#94A3B8;
+    color:var(--surface);
 
 }
 
