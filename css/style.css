@@ -539,8 +539,9 @@ small {
 .created-time {
   display: block;
   margin-top: 12px;
-  color: #94a3b8;
+  color:  solid var(--text);
   font-size: 0.85rem;
+  font-weight: 500;
 }
 
 .task.completed {
@@ -628,12 +629,13 @@ small {
 .footer {
   margin-top: 30px;
   text-align: center;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--background);
   font-size: 0.95rem;
 }
 
 .footer p {
   color: inherit;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
 .footer i {
@@ -722,6 +724,7 @@ body.dark-mode #category {
 body.dark-mode #categoryFilter {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: var(--background);
+  box-shadow: var(--primary);
 }
 
 body.dark-mode .categorys{
@@ -753,30 +756,30 @@ body.dark-mode .task h3 {
 }
 
 body.dark-mode .created-time {
-  color: var(--surface);
+  color: var(--background);
 }
 
 body.dark-mode .stat-card {
-  background: #1e293b;
+  background: var(--text);
   color: white;
 }
 
 body.dark-mode .stat-card span {
-  color: #cbd5e1;
+  color: var(--background);
 }
 
 body.dark-mode .date-card,
 body.dark-mode .time-card {
-  background: #1e293b;
-  color: #F8FAFC;
+  background: var(--text);
+  color: var(--background);
 }
 
 body.dark-mode #emptyState {
-  background: #1e293b;
+  background: var(--text);
 }
 
 body.dark-mode .footer {
-  color: #cbd5e1;
+  color: var(--background);
 }
 
 /* ==========================================================
@@ -854,7 +857,12 @@ body.dark-mode .footer {
 
   #categoryFilter {
     flex: 1;
+    gap: 20px;
     min-width: 0;
+  }
+  
+  .categorys {
+   height: 30vh;
   }
 
   #taskForm {
