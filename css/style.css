@@ -346,10 +346,20 @@ small {
   border: none;
   border-radius: 12px;
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color:var(--background);
   font-family: inherit;
   font-size: 0.9rem;
   cursor: pointer;
+}
+.categorys {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 50px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 /* ==========================================================
@@ -409,7 +419,7 @@ small {
   padding: 0 14px;
   border: none;
   border-radius: 16px;
-  background: #fff;
+  background: var(--background);
   color: var(--text);
   font-family: inherit;
   font-size: 0.95rem;
@@ -418,7 +428,7 @@ small {
 }
 
 #reminderTime:focus {
-  outline: 3px solid rgba(99, 102, 241, 0.25);
+  outline: 2px solid var(--primary);
 }
 
 .reminder-label {
@@ -437,7 +447,7 @@ small {
 #priority,
 #category {
   height: 58px;
-  background: #fff;
+  background: var(--background);
   border-radius: 16px;
   padding: 0 18px;
   cursor: pointer;
@@ -714,6 +724,11 @@ body.dark-mode #categoryFilter {
   color: var(--background);
 }
 
+body.dark-mode .categorys{
+  background:var(--text);
+  color: var(--background);
+}
+
 .dark-mode #taskInput::placeholder {
   color: var(--border);
   opacity: 1;
@@ -861,6 +876,7 @@ body.dark-mode .footer {
 
   .reminder-label {
     display: block;
+
     color: #ffffff;
     font-size: 0.85rem;
     font-weight: 500;
