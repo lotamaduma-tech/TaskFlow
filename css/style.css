@@ -346,7 +346,7 @@ small {
   border: none;
   border-radius: 12px;
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color:var(--background);
+  color: var(--background);
   font-family: inherit;
   font-size: 0.9rem;
   cursor: pointer;
@@ -413,26 +413,47 @@ small {
   color: #1e252e;
 }
 
-#reminderTime {
+/* ==========================================
+   REMINDER INPUT
+========================================== */
+
+.reminder-wrapper {
+  position: relative;
   width: 100%;
   height: 58px;
-  padding: 0 14px;
+}
+
+.reminder-wrapper > i {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: var(--primary);
+  pointer-events: none;
+  z-index: 2;
+}
+
+#reminderTime {
+  width: 100%;
+  height: 100%;
+  padding: 0 18px 0 48px;
+
   border: none;
   border-radius: 16px;
-  background: var(--background);
+
+  background: #fff;
   color: var(--text);
+
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
+
   cursor: pointer;
-  box-shadow: var(--shadow);
+  box-sizing: border-box;
 }
 
 #reminderTime:focus {
-  outline: 2px solid var(--primary);
-}
-
-.reminder-label {
-  display: none;
+  outline: 3px solid rgba(99, 102, 241, 0.2);
 }
 
 #taskInput:focus,
@@ -539,7 +560,7 @@ small {
 .created-time {
   display: block;
   margin-top: 12px;
-  color:  solid var(--text);
+  color: solid var(--text);
   font-size: 0.85rem;
   font-weight: 500;
 }
@@ -579,11 +600,11 @@ small {
 
 .edit-btn {
   background: transparent;
-  color: #6366f1;
+  color: var(--primary);
 }
 
 .edit-btn:hover {
-  color: var(--surface);
+  color: var(--primary-dark);
   transform: translateY(-3px);
 }
 
@@ -635,7 +656,7 @@ small {
 
 .footer p {
   color: inherit;
-  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 .footer i {
@@ -727,8 +748,8 @@ body.dark-mode #categoryFilter {
   box-shadow: var(--primary);
 }
 
-body.dark-mode .categorys{
-  background:var(--text);
+body.dark-mode .categorys {
+  background: var(--text);
   color: var(--background);
 }
 
@@ -860,9 +881,9 @@ body.dark-mode .footer {
     gap: 20px;
     min-width: 0;
   }
-  
+
   .categorys {
-   height: 30vh;
+    height: 30vh;
   }
 
   #taskForm {
@@ -882,15 +903,20 @@ body.dark-mode .footer {
     width: 100%;
   }
 
-  .reminder-label {
-    display: block;
-
-    color: #ffffff;
-    font-size: 0.85rem;
-    font-weight: 500;
-    margin-bottom: -5px;
+  .reminder-wrapper {
+    height: 58px;
   }
 
+  #reminderTime {
+    font-size: 1rem;
+    padding-left: 48px;
+    border-radius: 16px;
+  }
+
+  .reminder-wrapper > i {
+    left: 20px;
+    font-size: 1.15rem;
+  }
   .task {
     flex-direction: column;
     align-items: flex-start;
