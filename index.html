@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/taskflow.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,23 +33,25 @@
 
   <div id="appShell" class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="TaskFlow home"><span class="brand-mark small">T</span><span>TaskFlow</span></a>
+      <div class="sidebar-head"><a class="brand" href="#" aria-label="TaskFlow home"><span class="brand-mark small">T</span><span>TaskFlow</span></a><button class="icon-btn sidebar-close" id="closeSidebarBtn" type="button" aria-label="Close sidebar">×</button></div>
       <p class="nav-label">WORKSPACE</p>
       <nav class="main-nav">
         <button class="nav-item active" data-view="today"><span>⌂</span>Today</button>
         <button class="nav-item" data-view="schedule"><span>▦</span>Daily schedule</button>
         <button class="nav-item" data-view="tasks"><span>✓</span>My tasks</button>
-        <button class="nav-item" data-view="journal"><span>▤</span>Journal</button><button class="nav-item" data-view="habits"><span>◉</span>Habits</button><button class="nav-item" data-view="study"><span>◷</span>Study timer</button><button class="nav-item" data-view="weekly"><span>▣</span>Weekly review</button>
+        <button class="nav-item" data-view="journal"><span>▤</span>Journal</button><button class="nav-item" data-view="habits"><span>◉</span>Habits</button><button class="nav-item" data-view="study"><span>◷</span>Study timer</button><button class="nav-item" data-view="studyplan"><span>▤</span>Holiday study plan</button><button class="nav-item" data-view="weekly"><span>▣</span>Weekly review</button>
         <button class="nav-item" data-view="progress"><span>↗</span>Progress</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="privacy-chip"><span class="status-dot"></span> Private workspace</div>
+        <button class="nav-item install-nav" id="installAppBtn"><span>⇩</span>Install TaskFlow</button>
         <button class="nav-item" id="settingsBtn"><span>⚙</span>Settings</button>
         <button class="nav-item" id="exportBtn"><span>⇩</span>Export data</button><button class="nav-item" id="resetBtn"><span>↻</span>Reset data</button>
         <div class="user-mini"><div class="avatar" id="userAvatar">K</div><div><strong id="userEmail">Your account</strong><small>Personal space</small></div></div>
       </div>
     </aside>
 
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
     <main class="main-content">
       <header class="topbar">
         <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
@@ -91,7 +95,8 @@
 
       <section class="view" id="view-habits"><div class="page-heading"><div><p class="eyebrow">SMALL PROMISES, KEPT DAILY</p><h1>Habits</h1><p class="muted">Build consistency without turning missed days into failure.</p></div><button class="primary-btn" id="addHabitBtn">＋ Add habit</button></div><div class="stats-grid"><article class="stat-card"><span class="stat-label">Habits today</span><strong id="habitDone">0/0</strong><small>Completed today</small></article><article class="stat-card"><span class="stat-label">Weekly check-ins</span><strong id="habitWeek">0</strong><small>This week</small></article><article class="stat-card"><span class="stat-label">Focus</span><strong>Consistency</strong><small>Not perfection</small></article></div><div id="habitList" class="task-list"></div></section>
 <section class="view" id="view-study"><div class="page-heading"><div><p class="eyebrow">DEEP WORK, ONE SESSION AT A TIME</p><h1>Study timer</h1><p class="muted">Focused sessions for Maths, Physics, Chemistry and Mechatronics.</p></div></div><div class="timer-card"><p class="eyebrow">FOCUS SESSION</p><div id="timerDisplay" class="timer-display">25:00</div><label for="studySubject">What are you studying?</label><input id="studySubject" class="timer-input" value="Mathematics" maxlength="80"><div class="timer-presets"><button class="secondary-btn" data-minutes="25">25 min</button><button class="secondary-btn" data-minutes="45">45 min</button><button class="secondary-btn" data-minutes="50">50 min</button></div><div class="timer-actions"><button class="primary-btn" id="timerStart">Start focus</button><button class="secondary-btn" id="timerPause">Pause</button><button class="secondary-btn" id="timerReset">Reset</button></div><p class="muted" id="timerStatus">Choose a subject and start.</p></div><div class="history-card"><div class="section-heading"><h2>Today's study sessions</h2><strong id="studyMinutes">0 min</strong></div><div id="studyLog" class="history-list"></div></div></section>
-<section class="view" id="view-weekly"><div class="page-heading"><div><p class="eyebrow">PAUSE, REVIEW, ADJUST</p><h1>Weekly review</h1><p class="muted">Notice what worked and choose what to change.</p></div></div><div class="stats-grid"><article class="stat-card"><span class="stat-label">Tasks completed</span><strong id="weekTasks">0</strong><small>This week</small></article><article class="stat-card"><span class="stat-label">Study time</span><strong id="weekStudy">0h</strong><small>This week</small></article><article class="stat-card"><span class="stat-label">Habit check-ins</span><strong id="weekHabits">0</strong><small>This week</small></article></div><div class="journal-card"><label for="weeklyWins">What went well this week?</label><textarea id="weeklyWins" rows="3"></textarea><label for="weeklyImprove" class="weekly-label">What needs improvement?</label><textarea id="weeklyImprove" rows="3"></textarea><label for="weeklyNext" class="weekly-label">Three priorities for next week</label><textarea id="weeklyNext" rows="3"></textarea><div class="journal-actions"><span class="muted" id="weeklyStatus">Saved on this device.</span><button class="primary-btn" id="saveWeekly">Save weekly review</button></div></div></section>
+<section class="view" id="view-studyplan"><div class="page-heading"><div><p class="eyebrow">HOLIDAY REVISION ROTATION</p><h1>Holiday study plan</h1><p class="muted">A balanced weekly rotation based on your 100-level Mechatronics timetable. Study blocks are suggestions, not lecture hours.</p></div></div><div class="study-plan-note"><strong>How to use this plan</strong><p>Use one focused session for learning concepts, then a second shorter session for worked examples, active recall or practice questions. Keep breaks between sessions.</p></div><div class="study-plan-grid" id="studyPlanGrid"></div><div class="study-plan-note secondary-note"><strong>Course materials will be added next</strong><p>When you upload your course outlines, lecture notes or PDFs, this plan can be expanded into topic-by-topic sessions and revision targets. The current rotation only uses the course codes in your timetable.</p></div></section>
+      <section class="view" id="view-weekly"><div class="page-heading"><div><p class="eyebrow">PAUSE, REVIEW, ADJUST</p><h1>Weekly review</h1><p class="muted">Notice what worked and choose what to change.</p></div></div><div class="stats-grid"><article class="stat-card"><span class="stat-label">Tasks completed</span><strong id="weekTasks">0</strong><small>This week</small></article><article class="stat-card"><span class="stat-label">Study time</span><strong id="weekStudy">0h</strong><small>This week</small></article><article class="stat-card"><span class="stat-label">Habit check-ins</span><strong id="weekHabits">0</strong><small>This week</small></article></div><div class="journal-card"><label for="weeklyWins">What went well this week?</label><textarea id="weeklyWins" rows="3"></textarea><label for="weeklyImprove" class="weekly-label">What needs improvement?</label><textarea id="weeklyImprove" rows="3"></textarea><label for="weeklyNext" class="weekly-label">Three priorities for next week</label><textarea id="weeklyNext" rows="3"></textarea><div class="journal-actions"><span class="muted" id="weeklyStatus">Saved on this device.</span><button class="primary-btn" id="saveWeekly">Save weekly review</button></div></div></section>
 <section class="view" id="view-progress">
         <div class="page-heading"><div><p class="eyebrow">CONSISTENCY OVER PERFECTION</p><h1>Your progress</h1><p class="muted">Review your effort across the days. A missed day is a chance to begin again.</p></div></div>
         <div class="stats-grid"><article class="stat-card"><span class="stat-label">Days recorded</span><strong id="daysRecorded">0</strong><small>Daily check-ins</small></article><article class="stat-card"><span class="stat-label">Activities completed</span><strong id="activitiesDone">0</strong><small>Across your routine</small></article><article class="stat-card"><span class="stat-label">Average completion</span><strong id="averageProgress">0%</strong><small>Recorded days</small></article></div>
@@ -117,6 +122,7 @@
     </form>
   </dialog>
 
+  <div class="install-banner hidden" id="installBanner"><div><strong>Install TaskFlow</strong><span>Keep your planner on your phone’s home screen.</span></div><button class="primary-btn" id="installBannerBtn" type="button">Install</button><button class="icon-btn" id="dismissInstallBtn" type="button" aria-label="Dismiss install prompt">×</button></div>
   <div class="toast" id="toast" role="status"></div>
   <script type="module" src="js/app.js"></script>
 </body>
