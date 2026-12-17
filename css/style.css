@@ -18,6 +18,7 @@
 .sidebar-head .brand{margin:0 0 0 5px}
 .sidebar-close{display:none;flex:none}
 .sidebar-backdrop{display:none}
+.sidebar-backdrop.visible{display:block;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9}
 .install-nav{color:var(--green)}
 .install-banner{position:fixed;z-index:60;left:50%;bottom:18px;transform:translateX(-50%);width:min(92vw,520px);display:flex;align-items:center;gap:12px;padding:14px;background:#171717;border:1px solid #394b3e;border-radius:16px;box-shadow:var(--shadow)}
 .install-banner.hidden{display:none!important}
